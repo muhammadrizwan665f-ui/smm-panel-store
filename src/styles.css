@@ -394,34 +394,34 @@ iframe[src*="lovable.app"],
 }
 
 /* ==========================================================
-   PUBLIC SITE THEME — navy + blue, flat and corporate.
+   PUBLIC SITE THEME — crimson + ink, bold hero, clean white cards.
    Scoped to .site-theme so the customer dashboard and admin
    panel keep their own (admin-selectable) themes.
    ========================================================== */
 .site-theme {
-  --radius: 0.75rem;
-  --background: #f3f5f9;
-  --foreground: #0b1b33;
+  --radius: 0.85rem;
+  --background: #f6f3f4;
+  --foreground: #1c1417;
   --card: #ffffff;
-  --card-foreground: #0b1b33;
+  --card-foreground: #1c1417;
   --popover: #ffffff;
-  --popover-foreground: #0b1b33;
-  --primary: #1d4ed8;
+  --popover-foreground: #1c1417;
+  --primary: #b8132f;
   --primary-foreground: #ffffff;
-  --secondary: #eef2f9;
-  --secondary-foreground: #0b1b33;
-  --muted: #f3f5f9;
-  --muted-foreground: #53617a;
-  --accent: #e6edfb;
-  --accent-foreground: #0b1b33;
-  --border: #dde3ee;
-  --input: #dde3ee;
-  --ring: rgb(29 78 216 / 0.3);
+  --secondary: #f8eff1;
+  --secondary-foreground: #1c1417;
+  --muted: #f6f3f4;
+  --muted-foreground: #6b5a5f;
+  --accent: #fbe8ec;
+  --accent-foreground: #1c1417;
+  --border: #e9dfe2;
+  --input: #e9dfe2;
+  --ring: rgb(184 19 47 / 0.3);
   font-family: "Manrope", "Inter", system-ui, -apple-system, sans-serif;
   color: var(--foreground);
 }
-.site-theme .gradient-primary { background: #1d4ed8; }
-.site-theme .text-gradient { background: none; -webkit-text-fill-color: currentColor; color: #0b1b33; }
+.site-theme .gradient-primary { background: linear-gradient(135deg, #c8102e, #8f0f27); }
+.site-theme .text-gradient { background: none; -webkit-text-fill-color: currentColor; color: #1c1417; }
 .site-theme .glass-white {
   background: #fff;
   backdrop-filter: none;
@@ -429,10 +429,11 @@ iframe[src*="lovable.app"],
   box-shadow: none;
 }
 .site-theme .card-shadow { box-shadow: none; }
-.site-theme :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+.site-theme :focus-visible { outline: 2px solid #b8132f; outline-offset: 2px; }
 .site-theme .hero-grid {
   background-image:
+    radial-gradient(circle at 85% 110%, rgb(255 255 255 / 0.10) 0, transparent 45%),
     linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-size: auto, 48px 48px, 48px 48px;
 }

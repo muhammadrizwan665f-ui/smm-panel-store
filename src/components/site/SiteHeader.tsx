@@ -9,11 +9,11 @@ export function BrandMark({ className = "" }: { className?: string }) {
     <Link to="/" className={`flex items-center gap-2.5 min-w-0 ${className}`}>
       <span
         aria-hidden="true"
-        className="w-9 h-9 rounded-lg bg-[#0b1b33] flex items-center justify-center text-white font-extrabold text-base shrink-0"
+        className="w-9 h-9 rounded-lg bg-[#1c1417] flex items-center justify-center text-white font-extrabold text-base shrink-0"
       >
         N
       </span>
-      <span className="font-extrabold tracking-tight text-[#0b1b33] whitespace-nowrap">{name}</span>
+      <span className="font-extrabold tracking-tight text-[#1c1417] whitespace-nowrap">{name}</span>
     </Link>
   );
 }
@@ -39,7 +39,7 @@ const POLICY_NAV = [
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-border">
-      <div className="bg-[#0b1b33] text-slate-300">
+      <div className="bg-[#1c1417] text-slate-300">
         <div className="max-w-7xl mx-auto px-4 h-9 flex items-center justify-between gap-4 text-xs">
           <nav
             aria-label="Policies"
@@ -69,14 +69,14 @@ export function SiteHeader() {
               key={l.hash}
               to="/"
               hash={l.hash}
-              className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-[#0b1b33] hover:bg-secondary transition-colors"
+              className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-[#1c1417] hover:bg-secondary transition-colors"
             >
               {l.label}
             </Link>
           ))}
           <Link
             to="/blog"
-            className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-[#0b1b33] hover:bg-secondary transition-colors"
+            className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-[#1c1417] hover:bg-secondary transition-colors"
           >
             Blog
           </Link>
@@ -85,13 +85,13 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-2">
           <Link
             to="/login"
-            className="rounded-lg px-4 py-2 text-sm font-bold text-[#0b1b33] hover:bg-secondary transition-colors"
+            className="rounded-lg px-4 py-2 text-sm font-bold text-[#1c1417] hover:bg-secondary transition-colors"
           >
             Log in
           </Link>
           <Link
             to="/register"
-            className="rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white hover:bg-[#1e40af] transition-colors"
+            className="rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white hover:bg-[#8f0f27] transition-colors"
           >
             Create account
           </Link>

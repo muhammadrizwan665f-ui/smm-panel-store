@@ -30,7 +30,7 @@ export function SiteFooter() {
   const { name, email, whatsappUrl } = useBranding();
 
   return (
-    <footer className="mt-20 bg-[#0b1b33] text-slate-300">
+    <footer className="mt-20 bg-[#1c1417] text-slate-300">
       <div className="max-w-7xl mx-auto px-4 pt-14 pb-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.1fr_1.3fr]">
         {/* Brand */}
         <div className="space-y-4">
