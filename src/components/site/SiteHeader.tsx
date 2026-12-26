@@ -1,97 +1,101 @@
 import { Link } from "@tanstack/react-router";
-import {
-  BookOpen,
-  FileText,
-  Info,
-  LogIn,
-  Package,
-  Phone,
-  RefreshCw,
-  RotateCcw,
-  ShieldCheck,
-  ShoppingCart,
-  UserPlus,
-} from "lucide-react";
-import type { ComponentType } from "react";
+import { Phone } from "lucide-react";
+import { BUSINESS } from "@/lib/business";
 import { useBranding } from "./useBranding";
 
 export function BrandMark({ className = "" }: { className?: string }) {
-  const { name, logoUrl } = useBranding();
+  const { name } = useBranding();
   return (
     <Link to="/" className={`flex items-center gap-2.5 min-w-0 ${className}`}>
-      {logoUrl ? (
-        <img src={logoUrl} alt={name} className="h-9 w-auto object-contain" />
-      ) : (
-        <span className="w-9 h-9 rounded-xl gradient-primary flex items-center justify-center text-white font-black text-base shadow-md shadow-primary/25 shrink-0">
-          {name.charAt(0).toUpperCase()}
-        </span>
-      )}
-      <span className="font-black tracking-tight text-foreground whitespace-nowrap">{name}</span>
+      <span
+        aria-hidden="true"
+        className="w-9 h-9 rounded-lg bg-[#0b1b33] flex items-center justify-center text-white font-extrabold text-base shrink-0"
+      >
+        N
+      </span>
+      <span className="font-extrabold tracking-tight text-[#0b1b33] whitespace-nowrap">{name}</span>
     </Link>
   );
 }
 
-type NavItem = {
-  label: string;
-  to: string;
-  hash?: string;
-  icon: ComponentType<{ size?: number }>;
-};
+/** Page sections. Policies live in the thin bar above, so every legal page is one click away. */
+const MAIN_NAV = [
+  { label: "Services", hash: "services" },
+  { label: "How it works", hash: "how-it-works" },
+  { label: "Payments", hash: "payments" },
+  { label: "About", hash: "about" },
+  { label: "FAQ", hash: "faq" },
+] as const;
 
-/** Every important page is reachable from the top bar — nothing is hidden behind a menu. */
-const NAV: NavItem[] = [
-  { label: "Services", to: "/", hash: "services", icon: ShoppingCart },
-  { label: "About", to: "/", hash: "about", icon: Info },
-  { label: "Terms", to: "/terms-and-conditions", icon: FileText },
-  { label: "Privacy", to: "/privacy-policy", icon: ShieldCheck },
-  { label: "Refund", to: "/refund-policy", icon: RefreshCw },
-  { label: "Return", to: "/return-policy", icon: RotateCcw },
-  { label: "Delivery", to: "/delivery-policy", icon: Package },
-  { label: "Contact", to: "/contact", icon: Phone },
-  { label: "Blog", to: "/blog", icon: BookOpen },
-];
-
-const PILL =
-  "shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-white/80 border border-white px-2.5 py-1.5 text-[11px] font-bold text-foreground/80 shadow-sm hover:text-primary hover:shadow-md transition-all";
-
-function IconTile({ icon: Icon }: { icon: ComponentType<{ size?: number }> }) {
-  return (
-    <span className="w-5 h-5 rounded-md bg-primary text-primary-foreground flex items-center justify-center">
-      <Icon size={11} />
-    </span>
-  );
-}
+const POLICY_NAV = [
+  { label: "Terms & Conditions", to: "/terms-and-conditions" },
+  { label: "Privacy Policy", to: "/privacy-policy" },
+  { label: "Refund Policy", to: "/refund-policy" },
+  { label: "Return Policy", to: "/return-policy" },
+  { label: "Delivery Policy", to: "/delivery-policy" },
+  { label: "Contact", to: "/contact" },
+] as const;
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/60 bg-white/80 backdrop-blur-xl">
-      <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center gap-4">
+    <header className="sticky top-0 z-40 bg-white border-b border-border">
+      <div className="bg-[#0b1b33] text-slate-300">
+        <div className="max-w-7xl mx-auto px-4 h-9 flex items-center justify-between gap-4 text-xs">
+          <nav
+            aria-label="Policies"
+            className="flex items-center gap-4 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {POLICY_NAV.map((l) => (
+              <Link key={l.to} to={l.to} className="hover:text-white transition-colors">
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+          <a
+            href={`tel:${BUSINESS.phoneIntl}`}
+            className="hidden md:inline-flex items-center gap-1.5 shrink-0 font-semibold text-white"
+          >
+            <Phone size={12} /> {BUSINESS.phoneDisplay}
+          </a>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center gap-6">
         <BrandMark className="shrink-0" />
 
-        <nav
-          aria-label="Main"
-          className="flex-1 flex items-center justify-end gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          <Link
-            to="/login"
-            className="shrink-0 inline-flex items-center gap-1.5 rounded-xl gradient-primary px-3 py-1.5 text-[11px] font-black text-white shadow-md shadow-primary/25"
-          >
-            <span className="w-5 h-5 rounded-md bg-white/25 flex items-center justify-center">
-              <LogIn size={11} />
-            </span>
-            Login
-          </Link>
-          <Link to="/register" className={PILL}>
-            <IconTile icon={UserPlus} />
-            Sign Up
-          </Link>
-          {NAV.map((item) => (
-            <Link key={item.label} to={item.to as any} hash={item.hash} className={PILL}>
-              <IconTile icon={item.icon} />
-              {item.label}
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-1 flex-1">
+          {MAIN_NAV.map((l) => (
+            <Link
+              key={l.hash}
+              to="/"
+              hash={l.hash}
+              className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-[#0b1b33] hover:bg-secondary transition-colors"
+            >
+              {l.label}
             </Link>
           ))}
+          <Link
+            to="/blog"
+            className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-[#0b1b33] hover:bg-secondary transition-colors"
+          >
+            Blog
+          </Link>
         </nav>
+
+        <div className="ml-auto flex items-center gap-2">
+          <Link
+            to="/login"
+            className="rounded-lg px-4 py-2 text-sm font-bold text-[#0b1b33] hover:bg-secondary transition-colors"
+          >
+            Log in
+          </Link>
+          <Link
+            to="/register"
+            className="rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white hover:bg-[#1e40af] transition-colors"
+          >
+            Create account
+          </Link>
+        </div>
       </div>
     </header>
   );

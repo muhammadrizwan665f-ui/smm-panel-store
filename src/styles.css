@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
@@ -348,7 +349,7 @@ iframe[src*="lovable.app"],
   }
 
   main .rounded-3xl,
-  main .rounded-[2rem] {
+  main .rounded-\[2rem\] {
     border-radius: 16px;
   }
 
@@ -390,4 +391,48 @@ iframe[src*="lovable.app"],
     max-width: 100%;
     overflow-wrap: anywhere;
   }
+}
+
+/* ==========================================================
+   PUBLIC SITE THEME — navy + blue, flat and corporate.
+   Scoped to .site-theme so the customer dashboard and admin
+   panel keep their own (admin-selectable) themes.
+   ========================================================== */
+.site-theme {
+  --radius: 0.75rem;
+  --background: #f3f5f9;
+  --foreground: #0b1b33;
+  --card: #ffffff;
+  --card-foreground: #0b1b33;
+  --popover: #ffffff;
+  --popover-foreground: #0b1b33;
+  --primary: #1d4ed8;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f9;
+  --secondary-foreground: #0b1b33;
+  --muted: #f3f5f9;
+  --muted-foreground: #53617a;
+  --accent: #e6edfb;
+  --accent-foreground: #0b1b33;
+  --border: #dde3ee;
+  --input: #dde3ee;
+  --ring: rgb(29 78 216 / 0.3);
+  font-family: "Manrope", "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--foreground);
+}
+.site-theme .gradient-primary { background: #1d4ed8; }
+.site-theme .text-gradient { background: none; -webkit-text-fill-color: currentColor; color: #0b1b33; }
+.site-theme .glass-white {
+  background: #fff;
+  backdrop-filter: none;
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+.site-theme .card-shadow { box-shadow: none; }
+.site-theme :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+.site-theme .hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
