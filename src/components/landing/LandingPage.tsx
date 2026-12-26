@@ -1,18 +1,35 @@
 import React from "react";
 import { Link } from "@tanstack/react-router";
 import {
+  Activity,
   ArrowRight,
+  BadgeCheck,
   Banknote,
+  Camera,
   Check,
+  Clock,
+  CreditCard,
   FileText,
+  Headphones,
+  Landmark,
+  LayoutDashboard,
+  ListChecks,
+  Lock,
   MapPin,
   MessageCircle,
   Package,
   Phone,
+  Play,
   RefreshCw,
   RotateCcw,
+  Send,
   ShieldCheck,
+  Smartphone,
+  ThumbsUp,
+  TrendingUp,
+  UserPlus,
   Wallet,
+  Zap,
 } from "lucide-react";
 import { PublicLayout } from "@/components/site/PublicLayout";
 import { useBranding } from "@/components/site/useBranding";
@@ -23,38 +40,55 @@ import { BUSINESS, MAPS_URL } from "@/lib/business";
 const SERVICES = [
   {
     platform: "Instagram",
+    icon: Camera,
+    tile: "bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af]",
+    text: "Grow profiles, posts and reels.",
     offers: ["Followers", "Likes", "Reels & video views", "Comments"],
-    text: "For profiles, posts and reels.",
   },
   {
     platform: "Facebook",
+    icon: ThumbsUp,
+    tile: "bg-[#1877f2]",
+    text: "Build up pages, posts and videos.",
     offers: ["Page likes", "Followers", "Post engagement", "Video views"],
-    text: "For pages, posts and videos.",
   },
   {
     platform: "YouTube",
+    icon: Play,
+    tile: "bg-[#e11d1d]",
+    text: "Help your channel and videos get discovered.",
     offers: ["Views", "Likes", "Subscribers"],
-    text: "For channels and individual videos.",
   },
   {
     platform: "Telegram",
+    icon: Send,
+    tile: "bg-[#229ed9]",
+    text: "Grow channels and groups.",
     offers: ["Channel members", "Post views", "Reactions"],
-    text: "For channels and groups.",
   },
 ] as const;
 
 const FACTS = [
-  { title: "Digital only", text: "Ordered and delivered online. Nothing is shipped." },
-  { title: `Prices in ${BUSINESS.currency}`, text: "Every price is shown in rupees before you order." },
-  { title: "Automatic refunds", text: "Undelivered orders return to your wallet." },
-  { title: "Daily support", text: `Call or WhatsApp, ${BUSINESS.supportHours}.` },
+  { icon: Package, title: "Digital only", text: "Ordered and delivered online. Nothing is shipped." },
+  { icon: Banknote, title: `Prices in ${BUSINESS.currency}`, text: "Every price is shown in rupees before you order." },
+  { icon: RefreshCw, title: "Automatic refunds", text: "Undelivered orders return to your wallet." },
+  { icon: Headphones, title: "Daily support", text: `Call or WhatsApp, ${BUSINESS.supportHours}.` },
+] as const;
+
+const WHY = [
+  { icon: Zap, title: "Orders start automatically", text: "No waiting for manual approval. Most orders begin within minutes." },
+  { icon: Lock, title: "No password needed", text: "We only need the public link or username. We never ask for your login." },
+  { icon: Wallet, title: "One wallet for everything", text: `Top up once in ${BUSINESS.currency} and spend it across every service.` },
+  { icon: Activity, title: "Live order tracking", text: "See the status of every order from Pending to Completed in your dashboard." },
+  { icon: RefreshCw, title: "Refunds to your wallet", text: "Failed or partial orders are refunded for the part we could not deliver." },
+  { icon: Headphones, title: "Real support, every day", text: `Reach a person by call or WhatsApp, ${BUSINESS.supportHours}.` },
 ] as const;
 
 const STEPS = [
-  { title: "Create your account", text: "Sign up with your mobile number or email in under a minute." },
-  { title: "Add funds", text: `Top up your wallet in ${BUSINESS.currency} with an available payment method.` },
-  { title: "Place an order", text: "Pick a service, paste your public link, choose a quantity and confirm." },
-  { title: "Track delivery", text: "Follow each order from your dashboard until it shows Completed." },
+  { icon: UserPlus, title: "Create your account", text: "Sign up with your mobile number or email in under a minute." },
+  { icon: Wallet, title: "Add funds", text: `Top up your wallet in ${BUSINESS.currency} with an available payment method.` },
+  { icon: ListChecks, title: "Place an order", text: "Pick a service, paste your public link, choose a quantity and confirm." },
+  { icon: TrendingUp, title: "Track delivery", text: "Follow each order from your dashboard until it shows Completed." },
 ] as const;
 
 const POLICY_CARDS = [
@@ -152,6 +186,67 @@ function AuthCard({ initialTab }: { initialTab: "login" | "register" }) {
 
 const SECTION = "max-w-7xl mx-auto px-4";
 const H2 = "text-3xl md:text-4xl font-extrabold tracking-tight text-[#0b1b33]";
+const ICON_TILE =
+  "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary";
+
+function SectionHead({ title, text }: { title: string; text?: string }) {
+  return (
+    <div className="max-w-2xl">
+      <h2 className={H2}>{title}</h2>
+      {text && <p className="mt-3 text-muted-foreground leading-relaxed">{text}</p>}
+    </div>
+  );
+}
+
+/** A small, clearly-labelled sample of the order screen. No real customer data. */
+function OrderPreview() {
+  const rows = [
+    { icon: Camera, tile: "bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af]", label: "Instagram followers", status: "Completed", done: 100 },
+    { icon: Play, tile: "bg-[#e11d1d]", label: "YouTube views", status: "In progress", done: 62 },
+    { icon: Send, tile: "bg-[#229ed9]", label: "Telegram members", status: "Pending", done: 8 },
+  ];
+  return (
+    <div className="rounded-2xl bg-white/[0.07] border border-white/15 p-4 backdrop-blur-sm max-w-md">
+      <div className="flex items-center justify-between px-1 pb-3 text-xs text-slate-300">
+        <span className="inline-flex items-center gap-1.5 font-semibold text-white">
+          <LayoutDashboard size={14} /> Your orders
+        </span>
+        <span>Example</span>
+      </div>
+      <ul className="space-y-2.5">
+        {rows.map(({ icon: Icon, tile, label, status, done }) => (
+          <li key={label} className="rounded-xl bg-white p-3.5 flex items-center gap-3">
+            <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white ${tile}`}>
+              <Icon size={18} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-2">
+                <p className="truncate text-sm font-bold text-[#0b1b33]">{label}</p>
+                <span
+                  className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                    done === 100
+                      ? "bg-emerald-100 text-emerald-700"
+                      : done > 50
+                        ? "bg-blue-100 text-blue-700"
+                        : "bg-amber-100 text-amber-700"
+                  }`}
+                >
+                  {status}
+                </span>
+              </div>
+              <div className="mt-2 h-1.5 rounded-full bg-slate-100">
+                <div
+                  className={`h-1.5 rounded-full ${done === 100 ? "bg-emerald-500" : "bg-primary"}`}
+                  style={{ width: `${done}%` }}
+                />
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 /**
  * The full public page. `/`, `/login` and `/register` all render this, so a
@@ -166,23 +261,24 @@ export function LandingPage({ initialTab = "login" }: { initialTab?: "login" | "
       {/* Hero */}
       <section className="relative bg-[#0b1b33] text-white overflow-hidden">
         <div className="hero-grid absolute inset-0" aria-hidden="true" />
-        <div className={`${SECTION} relative grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-16 py-14 md:py-20 items-center`}>
+        <div className="absolute -top-32 -left-24 h-96 w-96 rounded-full bg-blue-600/30 blur-[110px]" aria-hidden="true" />
+        <div className="absolute -bottom-40 right-0 h-96 w-96 rounded-full bg-sky-500/20 blur-[120px]" aria-hidden="true" />
+        <div className={`${SECTION} relative grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-14 py-14 md:py-20 items-center`}>
           <div>
-            <p className="text-sm font-semibold text-blue-200">
-              Social media marketing, Lahore, Pakistan
-            </p>
-            <h1 className="mt-4 text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.05] max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-blue-100">
+              <MapPin size={14} /> Social media marketing, Lahore, Pakistan
+            </span>
+            <h1 className="mt-5 text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.05] max-w-2xl">
               Grow your Instagram, Facebook, YouTube and Telegram.
             </h1>
-            <p className="mt-6 text-lg text-slate-300 leading-relaxed max-w-xl">
-              {name} sells social media marketing services online. Add funds in{" "}
-              {BUSINESS.currency}, place an order, and follow it from your dashboard until it is
-              delivered.
+            <p className="mt-5 text-lg text-slate-300 leading-relaxed max-w-xl">
+              {name} sells social media marketing services online. Add funds in {BUSINESS.currency},
+              place an order, and follow it from your dashboard until it is delivered.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap gap-3">
               <a
                 href="#auth"
-                className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3.5 text-sm font-bold text-[#0b1b33] hover:bg-blue-50 transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-900/40 hover:bg-blue-600 transition-colors"
               >
                 Create free account <ArrowRight size={16} />
               </a>
@@ -193,18 +289,22 @@ export function LandingPage({ initialTab = "login" }: { initialTab?: "login" | "
                 See services
               </a>
             </div>
-            <ul className="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-3 max-w-xl text-sm text-slate-200">
+
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-200">
               {[
-                "We never ask for your password",
-                "Orders start automatically",
-                "Refunds go to your wallet",
-                `Pay in ${BUSINESS.currency} by PayFast or transfer`,
-              ].map((t) => (
-                <li key={t} className="flex items-start gap-2.5">
-                  <Check size={16} className="mt-0.5 shrink-0 text-blue-300" /> {t}
+                { icon: ShieldCheck, t: "We never ask for your password" },
+                { icon: Zap, t: "Orders start automatically" },
+                { icon: CreditCard, t: "Pay by PayFast or transfer" },
+              ].map(({ icon: Icon, t }) => (
+                <li key={t} className="inline-flex items-center gap-2">
+                  <Icon size={16} className="text-blue-300" /> {t}
                 </li>
               ))}
             </ul>
+
+            <div className="mt-10 hidden md:block">
+              <OrderPreview />
+            </div>
           </div>
 
           <AuthCard initialTab={initialTab} />
@@ -213,11 +313,16 @@ export function LandingPage({ initialTab = "login" }: { initialTab?: "login" | "
 
       {/* Facts bar */}
       <section className="bg-white border-b border-border">
-        <dl className={`${SECTION} grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-border`}>
-          {FACTS.map((f) => (
-            <div key={f.title} className="py-6 lg:px-6 first:lg:pl-0 last:lg:pr-0">
-              <dt className="font-bold text-[#0b1b33]">{f.title}</dt>
-              <dd className="mt-1 text-sm text-muted-foreground leading-relaxed">{f.text}</dd>
+        <dl className={`${SECTION} grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 divide-y sm:divide-y-0 lg:divide-x divide-border`}>
+          {FACTS.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="py-6 flex gap-4 lg:px-6 first:lg:pl-0 last:lg:pr-0">
+              <span className={ICON_TILE}>
+                <Icon size={20} />
+              </span>
+              <div>
+                <dt className="font-bold text-[#0b1b33]">{title}</dt>
+                <dd className="mt-0.5 text-sm text-muted-foreground leading-relaxed">{text}</dd>
+              </div>
             </div>
           ))}
         </dl>
@@ -225,34 +330,36 @@ export function LandingPage({ initialTab = "login" }: { initialTab?: "login" | "
 
       {/* Services */}
       <section id="services" className={`${SECTION} pt-20 scroll-mt-28`}>
-        <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-10">
-          <div>
-            <h2 className={H2}>Services by platform</h2>
-            <p className="mt-4 text-muted-foreground leading-relaxed max-w-md">
-              Choose the platform you want to grow. The full list with live prices, speed and refill
-              rules is inside your dashboard.
-            </p>
-          </div>
-          <div className="bg-white rounded-xl border border-border divide-y divide-border">
-            {SERVICES.map((s) => (
-              <div key={s.platform} className="p-5 sm:p-6 grid sm:grid-cols-[9rem_1fr] gap-2 sm:gap-6">
-                <h3 className="font-extrabold text-lg text-[#0b1b33]">{s.platform}</h3>
-                <div>
-                  <p className="text-sm text-muted-foreground">{s.text}</p>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {s.offers.map((o) => (
-                      <li
-                        key={o}
-                        className="rounded-md bg-accent px-2.5 py-1 text-xs font-semibold text-[#0b1b33]"
-                      >
-                        {o}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
+        <SectionHead
+          title="Services by platform"
+          text="Choose the platform you want to grow. The full list with live prices, speed and refill rules is inside your dashboard."
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {SERVICES.map(({ platform, icon: Icon, tile, text, offers }) => (
+            <article
+              key={platform}
+              className="flex flex-col rounded-2xl bg-white border border-border p-6 hover:border-primary/40 hover:shadow-lg hover:shadow-blue-900/5 transition-all"
+            >
+              <span className={`flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-md ${tile}`}>
+                <Icon size={26} />
+              </span>
+              <h3 className="mt-5 text-xl font-extrabold text-[#0b1b33]">{platform}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+              <ul className="mt-5 space-y-2.5 text-sm text-[#0b1b33]">
+                {offers.map((o) => (
+                  <li key={o} className="flex items-center gap-2.5">
+                    <Check size={15} className="shrink-0 text-emerald-600" /> {o}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="#auth"
+                className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-bold text-primary hover:gap-2.5 transition-all"
+              >
+                Order now <ArrowRight size={15} />
+              </a>
+            </article>
+          ))}
         </div>
         <p className="mt-5 text-xs text-muted-foreground max-w-3xl">
           Availability, speed and prices can vary by category, so check the live details in your
@@ -261,17 +368,47 @@ export function LandingPage({ initialTab = "login" }: { initialTab?: "login" | "
         </p>
       </section>
 
+      {/* Why us */}
+      <section className="mt-20 bg-white border-y border-border">
+        <div className={`${SECTION} py-20`}>
+          <SectionHead
+            title="Why order with us"
+            text="Simple ordering, clear rules and a team you can actually reach."
+          />
+          <div className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+            {WHY.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="flex gap-4">
+                <span className={ICON_TILE}>
+                  <Icon size={20} />
+                </span>
+                <div>
+                  <h3 className="font-bold text-[#0b1b33]">{title}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* How it works */}
       <section id="how-it-works" className={`${SECTION} pt-20 scroll-mt-28`}>
-        <h2 className={H2}>How it works</h2>
-        <ol className="mt-10 grid md:grid-cols-4 gap-8 md:gap-0 md:divide-x divide-border">
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="md:px-6 first:md:pl-0 last:md:pr-0">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0b1b33] text-sm font-bold text-white">
-                {i + 1}
+        <SectionHead title="How it works" text="Four steps from sign-up to delivery." />
+        <ol className="relative mt-12 grid gap-10 md:grid-cols-4 md:gap-6">
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute top-7 left-[12%] right-[12%] border-t-2 border-dashed border-primary/30"
+          />
+          {STEPS.map(({ icon: Icon, title, text }, i) => (
+            <li key={title} className="relative text-center md:px-2">
+              <span className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-blue-900/20 ring-8 ring-background">
+                <Icon size={24} />
+                <span className="absolute -top-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#0b1b33] text-xs font-bold">
+                  {i + 1}
+                </span>
               </span>
-              <h3 className="mt-4 font-bold text-[#0b1b33]">{s.title}</h3>
-              <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{s.text}</p>
+              <h3 className="mt-5 font-bold text-[#0b1b33]">{title}</h3>
+              <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{text}</p>
             </li>
           ))}
         </ol>
@@ -279,33 +416,45 @@ export function LandingPage({ initialTab = "login" }: { initialTab?: "login" | "
 
       {/* Payments */}
       <section id="payments" className={`${SECTION} pt-20 scroll-mt-28`}>
-        <div className="rounded-xl bg-white border border-border p-6 md:p-10 grid gap-8 md:grid-cols-[1fr_1.4fr] items-start">
+        <div className="rounded-2xl bg-gradient-to-br from-[#0b1b33] to-[#14315c] text-white p-7 md:p-12 grid gap-10 md:grid-cols-[0.9fr_1.4fr] items-center">
           <div>
-            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-[#0b1b33]">
-              Payment methods
-            </h2>
-            <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+            <h2 className="text-3xl font-extrabold tracking-tight">Payment methods</h2>
+            <p className="mt-3 text-slate-300 leading-relaxed">
               Add funds to your wallet in {BUSINESS.currency}. We never see or store your card
               details.
             </p>
+            <p className="mt-5 inline-flex items-center gap-2 text-sm text-blue-200">
+              <Lock size={15} /> Payments are processed on secure pages
+            </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-lg border border-border p-5">
-              <Wallet size={22} className="text-primary" />
-              <p className="mt-3 font-bold text-[#0b1b33]">PayFast</p>
-              <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-                Pay online with supported cards, bank accounts and mobile wallets on PayFast's
-                secure page.
-              </p>
-            </div>
-            <div className="rounded-lg border border-border p-5">
-              <Banknote size={22} className="text-primary" />
-              <p className="mt-3 font-bold text-[#0b1b33]">Bank or mobile wallet transfer</p>
-              <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-                Send the payment and submit the details. Our team verifies it, normally within a few
-                hours.
-              </p>
-            </div>
+            {[
+              {
+                icon: CreditCard,
+                title: "PayFast",
+                text: "Pay online with supported cards, bank accounts and mobile wallets on PayFast's secure page.",
+                tag: "Online",
+              },
+              {
+                icon: Landmark,
+                title: "Bank or mobile wallet transfer",
+                text: "Send the payment and submit the details. Our team verifies it, normally within a few hours.",
+                tag: "Manual verification",
+              },
+            ].map(({ icon: Icon, title, text, tag }) => (
+              <div key={title} className="rounded-xl bg-white text-[#0b1b33] p-6">
+                <div className="flex items-center justify-between">
+                  <span className={ICON_TILE}>
+                    <Icon size={22} />
+                  </span>
+                  <span className="rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold text-primary">
+                    {tag}
+                  </span>
+                </div>
+                <p className="mt-4 font-extrabold">{title}</p>
+                <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -328,8 +477,20 @@ export function LandingPage({ initialTab = "login" }: { initialTab?: "login" | "
                 full and linked from every page.
               </p>
             </div>
+            <ul className="mt-6 flex flex-wrap gap-3 text-sm font-semibold text-[#0b1b33]">
+              {[
+                { icon: BadgeCheck, t: "Policies published in full" },
+                { icon: Smartphone, t: "Works on mobile" },
+                { icon: Clock, t: "Support every day" },
+              ].map(({ icon: Icon, t }) => (
+                <li key={t} className="inline-flex items-center gap-2 rounded-full bg-white border border-border px-4 py-2">
+                  <Icon size={16} className="text-primary" /> {t}
+                </li>
+              ))}
+            </ul>
           </div>
-          <dl className="bg-white rounded-xl border border-border divide-y divide-border text-sm self-start">
+          <dl className="bg-white rounded-2xl border border-border divide-y divide-border text-sm self-start overflow-hidden">
+            <div className="px-5 py-3 bg-[#0b1b33] text-white font-bold">Business details</div>
             {[
               ["Business name", BUSINESS.name],
               ["Website", BUSINESS.domain],
@@ -350,23 +511,23 @@ export function LandingPage({ initialTab = "login" }: { initialTab?: "login" | "
 
       {/* Policies */}
       <section id="policies" className={`${SECTION} pt-20 scroll-mt-28`}>
-        <h2 className={H2}>Policies and information</h2>
-        <p className="mt-3 text-muted-foreground">Read these before you order.</p>
-        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border rounded-xl overflow-hidden">
+        <SectionHead title="Policies and information" text="Read these before you order." />
+        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {POLICY_CARDS.map(({ icon: Icon, title, text, to }) => (
             <Link
               key={to}
               to={to}
-              className="bg-white p-6 flex gap-4 hover:bg-accent/50 transition-colors group"
+              className="group flex gap-4 rounded-2xl bg-white border border-border p-5 hover:border-primary/40 hover:shadow-lg hover:shadow-blue-900/5 transition-all"
             >
-              <Icon size={20} className="mt-0.5 shrink-0 text-primary" />
-              <span>
-                <span className="block font-bold text-[#0b1b33] group-hover:text-primary transition-colors">
+              <span className={ICON_TILE}>
+                <Icon size={20} />
+              </span>
+              <span className="flex-1">
+                <span className="flex items-center justify-between font-bold text-[#0b1b33] group-hover:text-primary transition-colors">
                   {title}
+                  <ArrowRight size={16} className="shrink-0 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                 </span>
-                <span className="mt-1 block text-sm text-muted-foreground leading-relaxed">
-                  {text}
-                </span>
+                <span className="mt-1 block text-sm text-muted-foreground leading-relaxed">{text}</span>
               </span>
             </Link>
           ))}
@@ -381,15 +542,23 @@ export function LandingPage({ initialTab = "login" }: { initialTab?: "login" | "
             <p className="mt-4 text-muted-foreground leading-relaxed max-w-md">
               Can't find your answer? Message us on WhatsApp and we will reply during support hours.
             </p>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#25d366] px-5 py-3 text-sm font-bold text-[#06351a] hover:brightness-95 transition"
+            >
+              <MessageCircle size={17} /> Chat on WhatsApp
+            </a>
           </div>
-          <div className="bg-white rounded-xl border border-border divide-y divide-border">
+          <div className="bg-white rounded-2xl border border-border divide-y divide-border">
             {faqList(name).map((f) => (
               <details key={f.q} className="group px-5 py-4">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#0b1b33]">
                   {f.q}
                   <span
                     aria-hidden="true"
-                    className="text-xl leading-none text-primary transition-transform group-open:rotate-45"
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-lg leading-none text-primary transition-transform group-open:rotate-45"
                   >
                     +
                   </span>
@@ -403,8 +572,9 @@ export function LandingPage({ initialTab = "login" }: { initialTab?: "login" | "
 
       {/* Contact + CTA */}
       <section className={`${SECTION} pt-20`}>
-        <div className="rounded-xl bg-[#0b1b33] text-white p-8 md:p-12 grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-center">
-          <div className="space-y-4">
+        <div className="relative overflow-hidden rounded-2xl bg-[#0b1b33] text-white p-8 md:p-12 grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-center">
+          <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-blue-600/30 blur-[90px]" aria-hidden="true" />
+          <div className="relative space-y-4">
             <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">
               Start with a free account
             </h2>
@@ -432,12 +602,12 @@ export function LandingPage({ initialTab = "login" }: { initialTab?: "login" | "
               </span>
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row md:flex-col gap-3">
+          <div className="relative flex flex-col sm:flex-row md:flex-col gap-3">
             <a
               href="#auth"
-              className="inline-flex items-center justify-center rounded-lg bg-white px-6 py-3.5 text-sm font-bold text-[#0b1b33] hover:bg-blue-50 transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-sm font-bold text-white hover:bg-blue-600 transition-colors"
             >
-              Create free account
+              <UserPlus size={16} /> Create free account
             </a>
             <a
               href={whatsappUrl}
