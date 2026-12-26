@@ -269,7 +269,8 @@ export const adminResendOrderToProvider = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const supabase = (context as any)?.supabase;
 
-    const { data: isAdmin } = await supabase.rpc("has_role", { _user_id: (context as any).userId, _role: "admin" });
+    const { isAdminUser } = await import("@/lib/settings/branding.server");
+    const isAdmin = await isAdminUser((context as any).userId, supabase);
     if (!isAdmin) return JSON.stringify({ success: false, message: "Admin access required" });
 
     const { data: ctx, error: ctxError } = await supabase.rpc("rpc_get_order_context", { _order_id: data.orderId });

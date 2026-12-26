@@ -12,10 +12,16 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as BlogRouteImport } from './routes/blog'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DeliveryPolicyRouteImport } from './routes/delivery-policy'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ManagementRouteImport } from './routes/management'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as ReturnPolicyRouteImport } from './routes/return-policy'
+import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
 import { Route as AuthenticatedAddFundsRouteImport } from './routes/_authenticated.add-funds'
 import { Route as AuthenticatedBalanceHistoryRouteImport } from './routes/_authenticated.balance-history'
 import { Route as AuthenticatedCreateOrderRouteImport } from './routes/_authenticated.create-order'
@@ -28,6 +34,7 @@ import { Route as AuthenticatedReferRouteImport } from './routes/_authenticated.
 import { Route as AuthenticatedServicesRouteImport } from './routes/_authenticated.services'
 import { Route as AuthenticatedSupportRouteImport } from './routes/_authenticated.support'
 import { Route as AuthenticatedTransactionsRouteImport } from './routes/_authenticated.transactions'
+import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ManagementIndexRouteImport } from './routes/management.index'
 import { Route as ManagementApiLogsRouteImport } from './routes/management.api-logs'
@@ -79,6 +86,16 @@ const BlogRoute = BlogRouteImport.update({
   path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeliveryPolicyRoute = DeliveryPolicyRouteImport.update({
+  id: '/delivery-policy',
+  path: '/delivery-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   id: '/forgot-password',
   path: '/forgot-password',
@@ -94,9 +111,29 @@ const ManagementRoute = ManagementRouteImport.update({
   path: '/management',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefundPolicyRoute = RefundPolicyRouteImport.update({
+  id: '/refund-policy',
+  path: '/refund-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReturnPolicyRoute = ReturnPolicyRouteImport.update({
+  id: '/return-policy',
+  path: '/return-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
+  id: '/terms-and-conditions',
+  path: '/terms-and-conditions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAddFundsRoute = AuthenticatedAddFundsRouteImport.update({
@@ -162,6 +199,11 @@ const AuthenticatedTransactionsRoute =
     path: '/transactions',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -359,10 +401,16 @@ const ApiPublicPaymentsBharatpayCallbackRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteWithChildren
+  '/contact': typeof ContactRoute
+  '/delivery-policy': typeof DeliveryPolicyRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/management': typeof ManagementRouteWithChildren
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/refund-policy': typeof RefundPolicyRoute
   '/register': typeof RegisterRoute
+  '/return-policy': typeof ReturnPolicyRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/add-funds': typeof AuthenticatedAddFundsRoute
   '/balance-history': typeof AuthenticatedBalanceHistoryRoute
   '/create-order': typeof AuthenticatedCreateOrderRoute
@@ -375,6 +423,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof AuthenticatedServicesRoute
   '/support': typeof AuthenticatedSupportRoute
   '/transactions': typeof AuthenticatedTransactionsRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/management/api-logs': typeof ManagementApiLogsRoute
   '/management/blog': typeof ManagementBlogRoute
@@ -415,9 +464,15 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteWithChildren
+  '/contact': typeof ContactRoute
+  '/delivery-policy': typeof DeliveryPolicyRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/refund-policy': typeof RefundPolicyRoute
   '/register': typeof RegisterRoute
+  '/return-policy': typeof ReturnPolicyRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/add-funds': typeof AuthenticatedAddFundsRoute
   '/balance-history': typeof AuthenticatedBalanceHistoryRoute
   '/create-order': typeof AuthenticatedCreateOrderRoute
@@ -430,6 +485,7 @@ export interface FileRoutesByTo {
   '/services': typeof AuthenticatedServicesRoute
   '/support': typeof AuthenticatedSupportRoute
   '/transactions': typeof AuthenticatedTransactionsRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/management/api-logs': typeof ManagementApiLogsRoute
   '/management/blog': typeof ManagementBlogRoute
@@ -468,10 +524,16 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/blog': typeof BlogRouteWithChildren
+  '/contact': typeof ContactRoute
+  '/delivery-policy': typeof DeliveryPolicyRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/management': typeof ManagementRouteWithChildren
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/refund-policy': typeof RefundPolicyRoute
   '/register': typeof RegisterRoute
+  '/return-policy': typeof ReturnPolicyRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/_authenticated/add-funds': typeof AuthenticatedAddFundsRoute
   '/_authenticated/balance-history': typeof AuthenticatedBalanceHistoryRoute
   '/_authenticated/create-order': typeof AuthenticatedCreateOrderRoute
@@ -484,6 +546,7 @@ export interface FileRoutesById {
   '/_authenticated/services': typeof AuthenticatedServicesRoute
   '/_authenticated/support': typeof AuthenticatedSupportRoute
   '/_authenticated/transactions': typeof AuthenticatedTransactionsRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/management/api-logs': typeof ManagementApiLogsRoute
   '/management/blog': typeof ManagementBlogRoute
@@ -526,10 +589,16 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/blog'
+    | '/contact'
+    | '/delivery-policy'
     | '/forgot-password'
     | '/login'
     | '/management'
+    | '/privacy-policy'
+    | '/refund-policy'
     | '/register'
+    | '/return-policy'
+    | '/terms-and-conditions'
     | '/add-funds'
     | '/balance-history'
     | '/create-order'
@@ -542,6 +611,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/support'
     | '/transactions'
+    | '/auth/callback'
     | '/blog/$slug'
     | '/management/api-logs'
     | '/management/blog'
@@ -582,9 +652,15 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/blog'
+    | '/contact'
+    | '/delivery-policy'
     | '/forgot-password'
     | '/login'
+    | '/privacy-policy'
+    | '/refund-policy'
     | '/register'
+    | '/return-policy'
+    | '/terms-and-conditions'
     | '/add-funds'
     | '/balance-history'
     | '/create-order'
@@ -597,6 +673,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/support'
     | '/transactions'
+    | '/auth/callback'
     | '/blog/$slug'
     | '/management/api-logs'
     | '/management/blog'
@@ -634,10 +711,16 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/blog'
+    | '/contact'
+    | '/delivery-policy'
     | '/forgot-password'
     | '/login'
     | '/management'
+    | '/privacy-policy'
+    | '/refund-policy'
     | '/register'
+    | '/return-policy'
+    | '/terms-and-conditions'
     | '/_authenticated/add-funds'
     | '/_authenticated/balance-history'
     | '/_authenticated/create-order'
@@ -650,6 +733,7 @@ export interface FileRouteTypes {
     | '/_authenticated/services'
     | '/_authenticated/support'
     | '/_authenticated/transactions'
+    | '/auth/callback'
     | '/blog/$slug'
     | '/management/api-logs'
     | '/management/blog'
@@ -692,10 +776,17 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   BlogRoute: typeof BlogRouteWithChildren
+  ContactRoute: typeof ContactRoute
+  DeliveryPolicyRoute: typeof DeliveryPolicyRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
   ManagementRoute: typeof ManagementRouteWithChildren
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  RefundPolicyRoute: typeof RefundPolicyRoute
   RegisterRoute: typeof RegisterRoute
+  ReturnPolicyRoute: typeof ReturnPolicyRoute
+  TermsAndConditionsRoute: typeof TermsAndConditionsRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
   ApiPublicSyncOrdersRoute: typeof ApiPublicSyncOrdersRoute
   ApiPublicPaymentsBharatpayCallbackRoute: typeof ApiPublicPaymentsBharatpayCallbackRoute
 }
@@ -723,6 +814,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/delivery-policy': {
+      id: '/delivery-policy'
+      path: '/delivery-policy'
+      fullPath: '/delivery-policy'
+      preLoaderRoute: typeof DeliveryPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/forgot-password': {
       id: '/forgot-password'
       path: '/forgot-password'
@@ -744,11 +849,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ManagementRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refund-policy': {
+      id: '/refund-policy'
+      path: '/refund-policy'
+      fullPath: '/refund-policy'
+      preLoaderRoute: typeof RefundPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/register': {
       id: '/register'
       path: '/register'
       fullPath: '/register'
       preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/return-policy': {
+      id: '/return-policy'
+      path: '/return-policy'
+      fullPath: '/return-policy'
+      preLoaderRoute: typeof ReturnPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms-and-conditions': {
+      id: '/terms-and-conditions'
+      path: '/terms-and-conditions'
+      fullPath: '/terms-and-conditions'
+      preLoaderRoute: typeof TermsAndConditionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/add-funds': {
@@ -834,6 +967,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/transactions'
       preLoaderRoute: typeof AuthenticatedTransactionsRouteImport
       parentRoute: typeof AuthenticatedRoute
+    }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/blog/$slug': {
       id: '/blog/$slug'
@@ -1252,10 +1392,17 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   BlogRoute: BlogRouteWithChildren,
+  ContactRoute: ContactRoute,
+  DeliveryPolicyRoute: DeliveryPolicyRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
   ManagementRoute: ManagementRouteWithChildren,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  RefundPolicyRoute: RefundPolicyRoute,
   RegisterRoute: RegisterRoute,
+  ReturnPolicyRoute: ReturnPolicyRoute,
+  TermsAndConditionsRoute: TermsAndConditionsRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
   ApiPublicSyncOrdersRoute: ApiPublicSyncOrdersRoute,
   ApiPublicPaymentsBharatpayCallbackRoute:
     ApiPublicPaymentsBharatpayCallbackRoute,

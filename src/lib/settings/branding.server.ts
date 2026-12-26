@@ -72,19 +72,34 @@ export async function isAdminUser(
 ): Promise<boolean> {
   if (!userId) return false;
 
+  // 1. Ask the database via the caller's own client.
   if (supabaseClient) {
     const { data, error } = await supabaseClient.rpc("has_role", {
       _user_id: userId,
       _role: "admin",
     });
 
-    if (error) {
-      console.error("[Branding] Admin verification failed:", error.message);
-      return false;
-    }
-
-    return !!data;
+    if (!error) return !!data;
+    console.error("[Admin check] has_role RPC failed, falling back:", error.message);
   }
 
-  return false;
+  // 2. Fallback: look the role up with the server-side service key. The userId
+  //    comes from a token Supabase Auth already validated, so this is safe.
+  try {
+    const { data, error } = await (supabaseAdmin as any)
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", userId)
+      .eq("role", "admin")
+      .maybeSingle();
+
+    if (error) {
+      console.error("[Admin check] user_roles lookup failed:", error.message);
+      return false;
+    }
+    return !!data;
+  } catch (e) {
+    console.error("[Admin check] fallback failed:", e);
+    return false;
+  }
 }

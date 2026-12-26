@@ -10,30 +10,21 @@ export const attachSupabaseAuth = createMiddleware({ type: 'function' }).client(
 
     if (typeof window !== 'undefined') {
       try {
-        // 1. Try environment variable based key (fastest)
-        const projectRef = import.meta.env['VITE_SUPABASE_URL']?.split('.')[0].split('//')[1];
-        if (projectRef) {
-          const sessionStr = localStorage.getItem(`sb-${projectRef}-auth-token`);
-          if (sessionStr) {
-            token = JSON.parse(sessionStr)?.access_token;
-          }
-        }
+        // 1. Ask the Supabase client first: it refreshes an expired access token,
+        //    whereas the raw localStorage copy may already be expired (the server
+        //    would then see no user and reject admin actions as "Admin access required").
+        const { data } = await supabase.auth.getSession();
+        token = data.session?.access_token;
 
-        // 2. Fallback to scanning localStorage for any supabase auth token (widest compatibility)
+        // 2. Fallback: read the stored session directly.
         if (!token) {
-          const storageKey = Object.keys(localStorage).find(key => key.startsWith('sb-') && key.endsWith('-auth-token'));
+          const storageKey = Object.keys(localStorage).find(
+            (key) => key.startsWith('sb-') && key.endsWith('-auth-token'),
+          );
           if (storageKey) {
             const sessionStr = localStorage.getItem(storageKey);
-            if (sessionStr) {
-              token = JSON.parse(sessionStr)?.access_token;
-            }
+            if (sessionStr) token = JSON.parse(sessionStr)?.access_token;
           }
-        }
-
-        // 3. Last resort: direct client check (can be slow/async)
-        if (!token) {
-          const { data } = await supabase.auth.getSession();
-          token = data.session?.access_token;
         }
       } catch (e) {
         // Silent fail for attacher

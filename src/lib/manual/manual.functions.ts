@@ -13,11 +13,10 @@ function fail(message: string) {
 }
 
 async function assertAdmin(context: any) {
-  const { data } = await context.supabase.rpc("has_role", {
-    _user_id: context.userId,
-    _role: "admin",
-  });
-  if (!data) throw new Error("Forbidden");
+  const { isAdminUser } = await import("@/lib/settings/branding.server");
+  if (!(await isAdminUser(context.userId ?? null, context.supabase))) {
+    throw new Error("Forbidden");
+  }
 }
 
 /* ---------------- Public catalogue ---------------- */

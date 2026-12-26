@@ -22,11 +22,10 @@ function callbackUrlFor(_gateway: unknown) {
 }
 
 async function assertAdmin(context: any) {
-  const { data: isAdmin } = await context.supabase.rpc("has_role", {
-    _user_id: String(context.userId),
-    _role: "admin",
-  });
-  if (!isAdmin) throw new Error("Forbidden");
+  const { isAdminUser } = await import("@/lib/settings/branding.server");
+  if (!(await isAdminUser(context.userId ? String(context.userId) : null, context.supabase))) {
+    throw new Error("Forbidden");
+  }
 }
 
 const gatewaySchema = z.object({

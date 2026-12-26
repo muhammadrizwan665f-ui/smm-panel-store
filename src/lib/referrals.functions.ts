@@ -59,10 +59,8 @@ export const adminListReferrals = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const supabaseAdmin = (context as any)?.supabase;
-    const { data: isAdmin } = await context.supabase.rpc("has_role", {
-      _user_id: context.userId,
-      _role: "admin",
-    });
+    const { isAdminUser } = await import("@/lib/settings/branding.server");
+    const isAdmin = await isAdminUser((context.userId as string | null) ?? null, context.supabase);
     if (!isAdmin) return JSON.stringify({ success: false, message: "Forbidden", data: [] });
 
     const { data: profiles } = await supabaseAdmin
@@ -129,10 +127,8 @@ export const updateReferralSettings = createServerFn({ method: "POST" })
     z.object({ enabled: z.boolean(), percent: z.number().min(0).max(100) }).parse(d?.data ?? d),
   )
   .handler(async ({ data, context }) => {
-    const { data: isAdmin } = await context.supabase.rpc("has_role", {
-      _user_id: context.userId,
-      _role: "admin",
-    });
+    const { isAdminUser } = await import("@/lib/settings/branding.server");
+    const isAdmin = await isAdminUser((context.userId as string | null) ?? null, context.supabase);
     if (!isAdmin) return JSON.stringify({ success: false, message: "Forbidden" });
 
     const supabaseAdmin = (context as any)?.supabase;
@@ -158,10 +154,8 @@ export const adminPayCommission = createServerFn({ method: "POST" })
       .parse(d?.data ?? d),
   )
   .handler(async ({ data, context }) => {
-    const { data: isAdmin } = await context.supabase.rpc("has_role", {
-      _user_id: context.userId,
-      _role: "admin",
-    });
+    const { isAdminUser } = await import("@/lib/settings/branding.server");
+    const isAdmin = await isAdminUser((context.userId as string | null) ?? null, context.supabase);
     if (!isAdmin) return JSON.stringify({ success: false, message: "Forbidden" });
 
     const supabaseAdmin = (context as any)?.supabase;

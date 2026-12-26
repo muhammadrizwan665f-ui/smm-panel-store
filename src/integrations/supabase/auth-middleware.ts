@@ -91,35 +91,10 @@ export const requireSupabaseAuth = createMiddleware({ type: "function" }).server
 
 const cookieToken = readAccessToken(cookieHeader, SUPABASE_URL);
 
-function getTokenInfo(token: string | null) {
-  if (!token) return null;
-
-  try {
-    const header = JSON.parse(
-      atob(token.split(".")[0].replace(/-/g, "+").replace(/_/g, "/"))
+    // Candidate tokens, in order: Authorization header, then session cookie.
+    const candidateTokens = [headerToken, cookieToken].filter(
+      (t, i, all): t is string => !!t && all.indexOf(t) === i,
     );
-
-    const payload = JSON.parse(
-      atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))
-    );
-
-    return { kid: header.kid, issuer: payload.iss };
-  } catch {
-    return { invalid: true };
-  }
-}
-
-console.log("[TOKEN DEBUG]", {
-  authorization: getTokenInfo(headerToken),
-  cookie: getTokenInfo(cookieToken),
-});
-
-const token = headerToken || cookieToken;
-console.log("[AUTH DEBUG]", {
-  hasAuthorizationHeader: !!authHeader,
-  hasCookieHeader: !!cookieHeader,
-  hasToken: !!token,
-});
     const createPublicClient = () =>
       createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
         global: {
@@ -128,7 +103,7 @@ console.log("[AUTH DEBUG]", {
         auth: { persistSession: false },
       });
 
-    if (!token) {
+    if (candidateTokens.length === 0) {
       return next({
         context: {
           supabase: createPublicClient() as any,
@@ -138,50 +113,45 @@ console.log("[AUTH DEBUG]", {
       });
     }
 
-    const supabase = createClient<Database>(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY,
-      {
-        global: {
-          fetch: createSupabaseFetch(SUPABASE_PUBLISHABLE_KEY),
-          headers: {
-            Authorization: `Bearer ${token}`,
+    // Use the first token Supabase Auth accepts. A stale header token must not
+    // hide a valid cookie session.
+    for (const token of candidateTokens) {
+      const supabase = createClient<Database>(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY,
+        {
+          global: {
+            fetch: createSupabaseFetch(SUPABASE_PUBLISHABLE_KEY),
+            headers: { Authorization: `Bearer ${token}` },
           },
+          auth: { persistSession: false },
         },
-        auth: { persistSession: false },
-      }
-    );
-
-    const {
-      data: { user },
-      error,
-    } = await supabase.auth.getUser(token);
-console.log("[AUTH RESULT]", {
-  userFound: !!user,
-  userId: user?.id ?? null,
-  error: error?.message ?? null,
-});
-    if (error || !user) {
-      console.warn(
-        "[AuthMiddleware] Invalid or expired session:",
-        error?.message
       );
 
-      return next({
-        context: {
-          supabase: createPublicClient() as any,
-          userId: null as string | null,
-          claims: null as any,
-        },
-      });
+      const {
+        data: { user },
+        error,
+      } = await supabase.auth.getUser(token);
+
+      if (!error && user) {
+        return next({
+          context: {
+            supabase: supabase as any,
+            userId: user.id as string,
+            claims: user as any,
+          },
+        });
+      }
+
+      console.warn("[AuthMiddleware] Token rejected:", error?.message);
     }
 
     return next({
       context: {
-        supabase: supabase as any,
-        userId: user.id as string,
-        claims: user as any,
+        supabase: createPublicClient() as any,
+        userId: null as string | null,
+        claims: null as any,
       },
     });
-  }
+  },
 );

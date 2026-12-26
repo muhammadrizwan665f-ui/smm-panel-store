@@ -18,10 +18,8 @@ export const syncMyOrders = createServerFn({ method: "POST" })
 export const syncAllOrders = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { data: isAdmin } = await context.supabase.rpc("has_role", {
-      _user_id: context.userId as string,
-      _role: "admin",
-    });
+    const { isAdminUser } = await import("@/lib/settings/branding.server");
+    const isAdmin = await isAdminUser((context.userId as string | null) ?? null, context.supabase);
     if (!isAdmin) return JSON.stringify({ success: false, message: "Forbidden" });
 
     try {
